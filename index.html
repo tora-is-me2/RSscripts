@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+    <title>Rscripts • MEUS SCRIPTS</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+        body {background:#121212;color:#fff;max-width:480px;margin:0 auto;position:relative;}
+
+        /* --- CABEÇALHO --- */
+        .cabecalho {background:#2b2b30;padding:14px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+        .logo-area {display:flex;align-items:center;gap:8px;}
+        .logo-simbolo {width:32px;height:32px;background:#fff;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);}
+        .logo-texto h2 {font-size:20px;color:#fff;}
+        .logo-texto p {font-size:12px;color:#ccc;}
+        .btn-menu {width:30px;height:24px;display:flex;flex-direction:column;justify-content:space-between;background:transparent;border:none;cursor:pointer;padding:2px;}
+        .btn-menu span {height:3px;background:#fff;border-radius:2px;display:block;}
+
+        /* ✅ MENU 100% FUNCIONANDO AGORA */
+        .menu-fundo {position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:15;display:none;}
+        .menu-lateral {position:fixed;top:0;right:0;width:220px;height:100vh;background:#22262b;padding:25px 0;z-index:20;transform:translateX(100%);transition:transform .25s ease;}
+        .menu-lateral.aberto {transform:translateX(0);}
+        .menu-lateral button {display:block;width:100%;background:transparent;border:none;color:#fff;text-align:left;padding:14px 20px;font-size:16px;font-weight:normal;cursor:pointer;}
+        .menu-lateral button:hover {background:#323842;}
+
+        /* --- PÁGINAS --- */
+        .pagina {display:none;}
+        .pagina.ativa {display:block;}
+        h1 {font-size:30px;padding:14px 12px 8px;}
+        .botoes-topo {display:flex;gap:10px;padding:0 12px 14px;flex-wrap:wrap;}
+        .btn-lider {background:#22262b;color:#fff;border:none;border-radius:12px;padding:11px 15px;font-size:16px;}
+        .btn-add {background:#b8b8ff;color:#000;border:none;border-radius:12px;padding:12px 22px;font-size:17px;font-weight:bold;}
+        .ordem {background:#22262b;color:#fff;border:none;border-radius:10px;padding:9px 13px;font-size:15px;margin:0 12px 16px;}
+
+        .area-form {padding:12px;background:#1a1a1a;border-radius:8px;margin:0 12px 14px;display:none;}
+        input,textarea {width:100%;margin-bottom:8px;padding:9px;border-radius:5px;border:none;background:#272727;color:#fff;font-size:14px;}
+        textarea {height:90px;resize:vertical;}
+        .preview-capa {width:100%;height:100px;object-fit:cover;border-radius:5px;background:#2a2a2a;margin-bottom:8px;display:none;}
+        .linha-acao {display:flex;gap:7px;margin-top:5px;flex-wrap:wrap;}
+        .linha-acao button {padding:8px 11px;font-size:13px;border-radius:5px;border:none;font-weight:bold;}
+        .btn-salvar {background:#25d366;color:#000;}
+        .btn-fechar {background:#ff4444;color:#fff;}
+        .btn-imagem {background:#ffcc00;color:#000;}
+
+        .lista {padding:0 12px 20px;}
+        .item {background:#181818;border-radius:10px;padding:12px;margin-bottom:14px;cursor:pointer;position:relative;}
+        .item-capa {width:100%;border-radius:8px;object-fit:cover;margin-bottom:8px;}
+        .info-cima {display:flex;align-items:center;gap:7px;font-size:13px;color:#aaa;margin-bottom:6px;}
+        .titulo {font-size:16px;font-weight:bold;margin-bottom:6px;}
+        .vazio {text-align:center;color:#777;padding:30px 10px;font-size:15px;}
+        .marca-fav {position:absolute;top:10px;right:10px;background:#ffcc00;color:#000;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+        /* --- DETALHES --- */
+        .pagina-detalhe {display:none;padding:12px;}
+        .voltar {background:#22262b;color:#fff;border:none;border-radius:8px;padding:9px 15px;font-size:15px;margin-bottom:12px;}
+        .bloco {background:#181818;border-radius:10px;padding:15px;margin-bottom:12px;}
+        .capa-grande {width:100%;border-radius:8px;object-fit:cover;margin-bottom:10px;}
+        .titulo-d {font-size:20px;font-weight:bold;margin-bottom:8px;}
+        .subtitulo {color:#888;font-size:15px;margin-bottom:10px;}
+        .btn-principal {width:100%;background:#b8b8ff;color:#000;border:none;border-radius:8px;padding:13px;font-size:16px;font-weight:bold;margin:8px 0;}
+        .codigo-area {background:#222;padding:11px;border-radius:7px;white-space:pre-wrap;word-break:break-all;font-size:13px;margin:10px 0;color:#86e086;}
+        .btn-copiar {background:#b8b8ff;color:#000;border:none;border-radius:7px;padding:9px 14px;font-weight:bold;}
+        .linha-botoes {display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+        .btn-editar {background:#ff9900;color:#000;border:none;border-radius:7px;padding:9px 14px;font-weight:bold;flex:1;}
+        .btn-excluir {background:#ff3333;color:#fff;border:none;border-radius:7px;padding:9px 14px;font-weight:bold;flex:1;}
+        .btn-fav {background:#ffcc00;color:#000;border:none;border-radius:7px;padding:9px 14px;font-weight:bold;flex:1;}
+    </style>
+</head>
+<body>
+
+<!-- ✅ MENU CORRETO E FUNCIONANDO -->
+<div class="menu-fundo" id="fundoMenu" onclick="fecharMenu()"></div>
+<div class="menu-lateral" id="menuPrincipal">
+    <button onclick="fecharMenu();irParaPagina('inicio')">🏠 INÍCIO</button>
+    <button onclick="fecharMenu();irParaPagina('seus')">📁 YOU SCRIPTS</button>
+    <button onclick="fecharMenu();irParaPagina('favoritos')">⭐ FAVORITO SCRIPTS</button>
+</div>
+
+<!-- PÁGINA 1 → INÍCIO -->
+<div class="pagina ativa" id="pag-inicio">
+    <div class="cabecalho">
+        <div class="logo-area"><div class="logo-simbolo"></div><div class="logo-texto"><h2>Rscripts</h2><p>SINCE 2018</p></div></div>
+        <button class="btn-menu" onclick="abrirMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <h1>Latest Scripts</h1>
+    <div class="botoes-topo">
+        <button class="btn-lider">🏆 Leaderboards</button>
+        <button class="btn-add" onclick="mostrarForm()">+ ADD SCRIPT</button>
+    </div>
+    <select class="ordem"><option>🕒 Newest First</option></select>
+
+    <div class="area-form" id="formAdd">
+        <input type="text" id="nome" placeholder="NOME DO SCRIPT — TUDO MAIÚSCULO">
+        <input type="text" id="jogo" placeholder="NOME DO JOGO">
+        <textarea id="descricao" placeholder="DESCRIÇÃO..."></textarea>
+        <textarea id="codigo" placeholder="COLE SEU CÓDIGO AQUI..."></textarea>
+        <input type="file" id="entradaImg" accept="image/*" style="display:none">
+        <img class="preview-capa" id="visualizarCapa">
+        <div class="linha-acao">
+            <button class="btn-imagem" onclick="entradaImg.click()">🖼️ CAPA</button>
+            <button class="btn-salvar" onclick="salvarScript()">💾 SALVAR</button>
+            <button class="btn-fechar" onclick="ocultarForm()">❌ FECHAR</button>
+        </div>
+    </div>
+
+    <div class="lista" id="listaInicio"></div>
+</div>
+
+<!-- PÁGINA 2 → YOU SCRIPTS -->
+<div class="pagina" id="pag-seus">
+    <div class="cabecalho">
+        <div class="logo-area"><div class="logo-simbolo"></div><div class="logo-texto"><h2>Rscripts</h2><p>YOU SCRIPTS</p></div></div>
+        <button class="btn-menu" onclick="abrirMenu()"><span></span><span></span><span></span></button>
+    </div>
+    <h1>📁 YOU SCRIPTS</h1>
+    <div class="lista" id="listaSeus"></div>
+</div>
+
+<!-- PÁGINA 3 → FAVORITOS -->
+<div class="pagina" id="pag-favoritos">
+    <div class="cabecalho">
+        <div class="logo-area"><div class="logo-simbolo"></div><div class="logo-texto"><h2>Rscripts</h2><p>FAVORITO SCRIPTS</p></div></div>
+        <button class="btn-menu" onclick="abrirMenu()"><span></span><span></span><span></span></button>
+    </div>
+    <h1>⭐ FAVORITO SCRIPTS</h1>
+    <div class="lista" id="listaFavoritos"></div>
+</div>
+
+<!-- PÁGINA DETALHE -->
+<div class="pagina-detalhe" id="pagDetalhe">
+    <button class="voltar" onclick="voltarPagina()">← VOLTAR</button>
+    <div class="bloco" id="conteudoDetalhe"></div>
+</div>
+
+<script>
+const CHAVE = `RSCRIPTS_SEGURO_20000`;
+let banco = [], capaAtual = "", indiceEdicao = null, indiceAtual = null, ultimaPagina = "inicio";
+
+// ✅ FUNÇÕES DO MENU — AGORA CERTAS
+function abrirMenu(){document.getElementById("menuPrincipal").classList.add("aberto");document.getElementById("fundoMenu").style.display="block";}
+function fecharMenu(){document.getElementById("menuPrincipal").classList.remove("aberto");document.getElementById("fundoMenu").style.display="none";}
+function irParaPagina(nome){ultimaPagina = nome;document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("ativa"));document.getElementById(`pag-${nome}`).classList.add("ativa");document.getElementById("pagDetalhe").style.display="none";listarTodas();}
+
+entradaImg.onchange = e=>{const a=e.target.files[0];if(!a)return;const l=new FileReader();l.onload=r=>{capaAtual=r.target.result;visualizarCapa.src=capaAtual;visualizarCapa.style.display="block";};l.readAsDataURL(a);};
+function mostrarForm(){indiceEdicao=null;limparCampos();formAdd.style.display="block";}
+function ocultarForm(){formAdd.style.display="none";}
+function limparCampos(){nome.value=jogo.value=descricao.value=codigo.value="";capaAtual="";visualizarCapa.src="";visualizarCapa.style.display="none";entradaImg.value="";}
+
+function salvarScript(){
+    const dados={nome:nome.value.trim().toUpperCase(),jogo:jogo.value.trim(),desc:descricao.value.trim(),cod:codigo.value.trim(),capa:capaAtual||"",fav:false};
+    if(!dados.nome||!dados.cod)return alert("⚠️ PREENCHA NOME E CÓDIGO!");
+    if(indiceEdicao!==null) banco[indiceEdicao]=dados;
+    else {if(banco.length>=20000)return alert("⚠️ LIMITE DE 20.000 ATINGIDO");banco.push(dados);}
+    salvarDados();listarTodas();ocultarForm();
+}
+
+function abrirDetalhe(i){indiceAtual=i;const d=banco[i];conteudoDetalhe.innerHTML=`
+    ${d.capa?`<img class="capa-grande" src="${d.capa}">`:``}
+    <div class="titulo-d">${d.nome}</div><div class="subtitulo">🎮 ${d.jogo||"SEM JOGO"}</div>
+    <button class="btn-principal" onclick="copiarCod()">📋 COPIAR SCRIPT</button>
+    <div class="bloco"><h3>📝 DESCRIÇÃO</h3><p style="color:#ccc">${d.desc||"SEM DESCRIÇÃO"}</p></div>
+    <div class="bloco"><div style="display:flex;justify-content:space-between;align-items:center;"><h3>💻 CÓDIGO</h3><button class="btn-copiar" onclick="copiarCod()">📋 COPIAR</button></div><div class="codigo-area">${d.cod}</div></div>
+    <div class="linha-botoes"><button class="btn-fav" onclick="marcarFav(${i})">${d.fav?"❌ REMOVER":"⭐ MARCAR FAVORITO"}</button><button class="btn-editar" onclick="editar()">✏️ EDITAR</button><button class="btn-excluir" onclick="apagar()">🗑️ EXCLUIR</button></div>
+`;document.querySelectorAll(".pagina").forEach(p=>p.style.display="none");pagDetalhe.style.display="block";}
+
+function marcarFav(i){banco[i].fav=!banco[i].fav;salvarDados();abrirDetalhe(i);listarTodas();}
+function editar(){indiceEdicao=indiceAtual;const d=banco[indiceEdicao];nome.value=d.nome;jogo.value=d.jogo;descricao.value=d.desc;codigo.value=d.cod;capaAtual=d.capa||"";if(capaAtual){visualizarCapa.src=capaAtual;visualizarCapa.style.display="block";}voltarPagina();mostrarForm();}
+function apagar(){if(!confirm("❌ EXCLUIR MESMO?"))return;banco.splice(indiceAtual,1);salvarDados();listarTodas();voltarPagina();}
+function voltarPagina(){pagDetalhe.style.display="none";document.querySelectorAll(".pagina").forEach(p=>p.classList.toggle("ativa",p.id===`pag-${ultimaPagina}`));}
+function copiarCod(){navigator.clipboard.writeText(banco[indiceAtual].cod).then(()=>alert("✅ COPIADO!"));}
+
+function salvarDados(){localStorage.setItem(CHAVE,JSON.stringify(banco));}
+function carregar(){try{banco=JSON.parse(localStorage.getItem(CHAVE)||"[]");}catch(e){banco=[];}listarTodas();}
+function listarTodas(){listar("listaInicio",banco);listar("listaSeus",banco);listar("listaFavoritos",banco.filter(x=>x.fav));}
+function listar(id,lista){const el=document.getElementById(id);el.innerHTML="";if(!lista.length){el.innerHTML=`<div class="vazio">NENHUM SCRIPT AINDA</div>`;return;}lista.forEach((d)=>{const idx=banco.indexOf(d);const div=document.createElement("div");div.className="item";div.onclick=()=>abrirDetalhe(idx);div.innerHTML=`${d.fav?'<span class="marca-fav">⭐</span>':''}${d.capa?`<img class="item-capa" src="${d.capa}">`:''}<div class="titulo">${d.nome}</div><div class="info-cima">🎮 ${d.jogo||"SEM NOME"}</div>`;el.appendChild(div);});}
+
+document.addEventListener("DOMContentLoaded",carregar);
+</script>
+</body>
+</html>
